@@ -1,0 +1,639 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: Teams Tasks
+meta:
+  id: wrk_5bbfccf001fa46aeba27fbd483b2b70f
+  created: 1767805585306
+  modified: 1767805585306
+  description: ""
+collection:
+  - name: Teams
+    meta:
+      id: fld_cd264845bdba4b4db637efb118dc4055
+      created: 1767809407708
+      modified: 1767810628346
+      sortKey: -1767809407708
+      description: ""
+    children:
+      - url: "{{ _.BASE_URL }}{{ _.RESOURCE }}"
+        name: Create
+        meta:
+          id: req_659462b17f1445d7af009d7c2bb4b49a
+          created: 1767810407316
+          modified: 1767811827053
+          isPrivate: false
+          description: ""
+          sortKey: -1767810407316
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"name": "Design",
+            	"description": "Time de design."
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/12.2.0
+            description: ""
+            disabled: false
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_e03414197bdb4365866aaff8ff3265da',
+            'b64::JC50b2tlbg==::46b', 'always', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.BASE_URL }}{{ _.RESOURCE }}"
+        name: Index
+        meta:
+          id: req_882c86552b0a42b382881db330c74356
+          created: 1767811585596
+          modified: 1767811593370
+          isPrivate: false
+          description: ""
+          sortKey: -1767810325826
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/12.2.0
+            description: ""
+            disabled: false
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_e03414197bdb4365866aaff8ff3265da',
+            'b64::JC50b2tlbg==::46b', 'always', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.BASE_URL }}{{ _.RESOURCE }}/95263153-b9ad-4bbb-91b7-58e5ab3e85b5"
+        name: Update
+        meta:
+          id: req_7d00143320214678b795c2588d46dd0f
+          created: 1767811610507
+          modified: 1767811906502
+          isPrivate: false
+          description: ""
+          sortKey: -1767810366571
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"name": "Design",
+            	"description": "Time de desenvolvimento."
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/12.2.0
+            description: ""
+            disabled: false
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_e03414197bdb4365866aaff8ff3265da',
+            'b64::JC50b2tlbg==::46b', 'always', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.BASE_URL }}{{ _.RESOURCE }}/95263153-b9ad-4bbb-91b7-58e5ab3e85b5"
+        name: Delete
+        meta:
+          id: req_08f5845b2a3f4442965d38ed5c9e1940
+          created: 1767811729698
+          modified: 1767811894919
+          isPrivate: false
+          description: ""
+          sortKey: -1767810346198.5
+        method: DELETE
+        headers:
+          - name: User-Agent
+            value: insomnia/12.2.0
+            description: ""
+            disabled: false
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_e03414197bdb4365866aaff8ff3265da',
+            'b64::JC50b2tlbg==::46b', 'always', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+    environment:
+      RESOURCE: /teams
+  - name: Tasks
+    meta:
+      id: fld_9b2c4fab9d37400585107ad66acba86b
+      created: 1767809415696
+      modified: 1767811078929
+      sortKey: -1767809415696
+      description: ""
+    children:
+      - url: "{{ _.BASE_URL }}{{ _.RESOURCE }}"
+        name: Create
+        meta:
+          id: req_24905657ff2544b38b579c5c1c405699
+          created: 1767811087107
+          modified: 1767882245692
+          isPrivate: false
+          description: ""
+          sortKey: -1767811087107
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"title": "Desenvolver Cadastro",
+            	"description": "Criação e estilização da Cadastro",
+            	"assignedTo": "dbf1c988-395a-4051-b966-22766c7b285c",
+            	"teamId": "4222c51e-f1e6-464c-a324-dbdaceb1ab8c"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/12.2.0
+            description: ""
+            disabled: false
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_e03414197bdb4365866aaff8ff3265da',
+            'b64::JC50b2tlbg==::46b', 'always', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.BASE_URL }}{{ _.RESOURCE }}/999d3dd7-a9aa-428a-bbcf-fe368789f72a"
+        name: Update
+        meta:
+          id: req_33456ee6db404356842a503f82cadde5
+          created: 1767816698832
+          modified: 1767884627846
+          isPrivate: false
+          description: ""
+          sortKey: -1767810917159.25
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"status": "pending"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/12.2.0
+            description: ""
+            disabled: false
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_e03414197bdb4365866aaff8ff3265da',
+            'b64::JC50b2tlbg==::46b', 'always', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.BASE_URL }}{{ _.RESOURCE }}/28f2d69f-ef5f-4036-a5af-0286cba8c77e"
+        name: Delete
+        meta:
+          id: req_7811da3bd8514f6b8dcd0b37177aaa8f
+          created: 1767816861380
+          modified: 1767882271545
+          isPrivate: false
+          description: ""
+          sortKey: -1767810832185.375
+        method: DELETE
+        headers:
+          - name: User-Agent
+            value: insomnia/12.2.0
+            description: ""
+            disabled: false
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_e03414197bdb4365866aaff8ff3265da',
+            'b64::JC50b2tlbg==::46b', 'always', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.BASE_URL }}{{ _.RESOURCE
+          }}/999d3dd7-a9aa-428a-bbcf-fe368789f72a/status"
+        name: Update status
+        meta:
+          id: req_c396ef7b5a274b12870a4c290a88e45c
+          created: 1767817583518
+          modified: 1767884742379
+          isPrivate: false
+          description: ""
+          sortKey: -1767810874672.3125
+        method: PATCH
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"newStatus": "completed",
+            	"changedBy": "03d30a90-9956-40de-9b77-c185d1d88506"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/12.2.0
+            description: ""
+            disabled: false
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_e03414197bdb4365866aaff8ff3265da',
+            'b64::JC50b2tlbg==::46b', 'always', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.BASE_URL }}{{ _.RESOURCE }}/priority"
+        name: Filter Priority
+        meta:
+          id: req_d8b7ce479e1b47f1879786879d248074
+          created: 1767818659705
+          modified: 1767882294857
+          isPrivate: false
+          description: ""
+          sortKey: -1767810577263.75
+        method: GET
+        parameters:
+          - name: priority
+            value: high
+            description: ""
+            disabled: false
+        headers:
+          - name: User-Agent
+            value: insomnia/12.2.0
+            description: ""
+            disabled: false
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_e03414197bdb4365866aaff8ff3265da',
+            'b64::JC50b2tlbg==::46b', 'always', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.BASE_URL }}{{ _.RESOURCE }}/status"
+        name: Filter Status
+        meta:
+          id: req_bdf06a67c3984e23854432b50ebe1fc4
+          created: 1767818676675
+          modified: 1767882289003
+          isPrivate: false
+          description: ""
+          sortKey: -1767810662237.625
+        method: GET
+        parameters:
+          - name: status
+            value: pending
+            description: ""
+            disabled: false
+        headers:
+          - name: User-Agent
+            value: insomnia/12.2.0
+            description: ""
+            disabled: false
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_e03414197bdb4365866aaff8ff3265da',
+            'b64::JC50b2tlbg==::46b', 'always', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.BASE_URL }}{{ _.RESOURCE }}"
+        name: Index
+        meta:
+          id: req_92f4a46987c744eb8579920391f34c84
+          created: 1767882669536
+          modified: 1767882669536
+          isPrivate: false
+          description: ""
+          sortKey: -1767810704724.5625
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/12.2.0
+            description: ""
+            disabled: false
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_e03414197bdb4365866aaff8ff3265da',
+            'b64::JC50b2tlbg==::46b', 'always', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+    environment:
+      RESOURCE: /tasks
+  - name: Users
+    meta:
+      id: fld_a65557e22d7b49f29858a2bd5051d157
+      created: 1767809423289
+      modified: 1767809539759
+      sortKey: -1767809423289
+      description: ""
+    children:
+      - url: "{{ _.BASE_URL }}{{ _.RESOURCE }}"
+        name: Create
+        meta:
+          id: req_fefc0be0065d4440b1d4303bfdbe0da1
+          created: 1767809435432
+          modified: 1767881254992
+          isPrivate: false
+          description: ""
+          sortKey: -1767809435432
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"name": "Giba",
+            	"email": "gi@gmail.com",
+            	"password": "123456"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/12.2.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+    environment:
+      RESOURCE: /users
+  - name: Sessions
+    meta:
+      id: fld_2c6913b1715c47b290324d913b62bf33
+      created: 1767809431790
+      modified: 1767810277364
+      sortKey: -1767809431790
+      description: ""
+    children:
+      - url: "{{ _.BASE_URL }}{{ _.RESOURCE }}"
+        name: Create
+        meta:
+          id: req_e03414197bdb4365866aaff8ff3265da
+          created: 1767810244336
+          modified: 1767884772972
+          isPrivate: false
+          description: ""
+          sortKey: -1767810244336
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"email": "polly@gmail.com",
+            	"password": "123456"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/12.2.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+    environment:
+      RESOURCE: /sessions
+  - name: Team Members
+    meta:
+      id: fld_a87bbaf84ee04669ac2f77d0890ce0c8
+      created: 1767812599658
+      modified: 1767812726232
+      sortKey: -1767809411702
+      description: ""
+    children:
+      - url: "{{ _.BASE_URL }}{{ _.RESOURCE }}"
+        name: Add member
+        meta:
+          id: req_04e3bf75830b47718761a09dd1005ed2
+          created: 1767812629674
+          modified: 1767813308176
+          isPrivate: false
+          description: ""
+          sortKey: -1767812629674
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"userId": "03d30a90-9956-40de-9b77-c185d1d88506",
+            	"teamId": "4222c51e-f1e6-464c-a324-dbdaceb1ab8c"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/12.2.0
+            description: ""
+            disabled: false
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_e03414197bdb4365866aaff8ff3265da',
+            'b64::JC50b2tlbg==::46b', 'always', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.BASE_URL }}{{ _.RESOURCE }}/9f17d137-b7ee-40d3-a308-8955ba7ac457"
+        name: Delete
+        meta:
+          id: req_0b0544e8270f479b95cd3438e1c12d3e
+          created: 1767812964029
+          modified: 1767813277957
+          isPrivate: false
+          description: ""
+          sortKey: -1767811858390.5
+        method: DELETE
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"userId": "dbf1c988-395a-4051-b966-22766c7b285c",
+            	"teamId": "4222c51e-f1e6-464c-a324-dbdaceb1ab8c"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/12.2.0
+            description: ""
+            disabled: false
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_e03414197bdb4365866aaff8ff3265da',
+            'b64::JC50b2tlbg==::46b', 'always', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.BASE_URL }}{{ _.RESOURCE
+          }}/4222c51e-f1e6-464c-a324-dbdaceb1ab8c/show"
+        name: show
+        meta:
+          id: req_b05d96f1358946d1b46a4b3add92ec56
+          created: 1767813449734
+          modified: 1767815189075
+          isPrivate: false
+          description: ""
+          sortKey: -1767812244032.25
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/12.2.0
+            description: ""
+            disabled: false
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_e03414197bdb4365866aaff8ff3265da',
+            'b64::JC50b2tlbg==::46b', 'always', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+    environment:
+      RESOURCE: /team-members
+  - name: Task History
+    meta:
+      id: fld_ce28ddeba5a24241a00da81ca68a6c42
+      created: 1767882638296
+      modified: 1767882742131
+      sortKey: -1767809419492.5
+      description: ""
+    children:
+      - url: "{{ _.BASE_URL }}{{ _.RESOURCE
+          }}/999d3dd7-a9aa-428a-bbcf-fe368789f72a/history"
+        name: Index
+        meta:
+          id: req_f7f02fba93b84d9fb5ce40f2384a9c8b
+          created: 1767816432262
+          modified: 1767884562783
+          isPrivate: false
+          description: ""
+          sortKey: -1767882718289
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/12.2.0
+            description: ""
+            disabled: false
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_e03414197bdb4365866aaff8ff3265da',
+            'b64::JC50b2tlbg==::46b', 'always', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+    environment:
+      RESOURCE: /task-history
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_830271ea7dc7a570caa05ee516ad1e87507b7a3a
+    created: 1767805585309
+    modified: 1767805585309
+environments:
+  name: Base Environment
+  meta:
+    id: env_830271ea7dc7a570caa05ee516ad1e87507b7a3a
+    created: 1767805585308
+    modified: 1767805585308
+    isPrivate: false
+  subEnvironments:
+    - name: Dev
+      meta:
+        id: env_53c7e7e507294408b3ec476a5db3be99
+        created: 1767809448791
+        modified: 1767809491602
+        isPrivate: false
+        sortKey: 1767809448791
+      data:
+        BASE_URL: http://localhost:3333
