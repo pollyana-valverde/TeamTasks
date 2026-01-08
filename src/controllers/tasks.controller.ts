@@ -13,9 +13,8 @@ class TasksController {
       teamId: z.uuid(),
     });
 
-    const { title, description, priority, assignedTo, teamId } = bodySchema.parse(
-      req.body
-    );
+    const { title, description, priority, assignedTo, teamId } =
+      bodySchema.parse(req.body);
 
     const teamMember = await prisma.teamMembers.findFirst({
       where: {
@@ -76,7 +75,9 @@ class TasksController {
     });
 
     const { id } = paramsSchema.parse(req.params);
-    const { title, description, priority, assignedTo } = bodySchema.parse(req.body);
+    const { title, description, priority, assignedTo } = bodySchema.parse(
+      req.body
+    );
 
     const task = await prisma.task.findUnique({
       where: { id },
@@ -84,6 +85,14 @@ class TasksController {
 
     if (!task) {
       throw new AppError("Task not found.", 404);
+    }
+    
+    if (req.user?.role === "member" && 
+      req.user?.id !== task.assignedTo) {
+      throw new AppError(
+        "You do not have permission to update this task.",
+        403
+      );
     }
 
     await prisma.task.update({

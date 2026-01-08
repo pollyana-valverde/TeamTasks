@@ -1,6 +1,7 @@
 import { Request, Response } from "express";
 import { prisma } from "@/database/prisma.js";
 import z from "zod";
+import { AppError } from "@/utils/AppError.js";
 
 export class TasksStatusController {
   async update(req: Request, res: Response) {
@@ -25,6 +26,14 @@ export class TasksStatusController {
     }
 
     const oldStatus = task.status;
+
+     if (req.user?.role === "member" && 
+      req.user?.id !== task.assignedTo) {
+      throw new AppError(
+        "You do not have permission to update this task.",
+        409
+      );
+    }
 
     const updatedTask = await prisma.task.update({
       where: { id },
